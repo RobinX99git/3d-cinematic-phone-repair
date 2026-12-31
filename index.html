@@ -42,7 +42,7 @@
         </figure>
 
         <figure class="scene scene-2">
-          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80" alt="Macro photograph of a phone circuit board">
+          <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1600&q=80" alt="A real Samsung Galaxy phone resting on its box in low light">
           <figcaption class="caption caption-right">
             <p class="kicker"><span>02</span> Diagnosis</p>
             <h2>We open it up<br>and look properly.</h2>
@@ -56,7 +56,7 @@
         </figure>
 
         <figure class="scene scene-3">
-          <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1600&q=80" alt="A workshop wall of well-used repair tools">
+          <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1600&q=80" alt="Real phones laid out on the repair bench">
           <figcaption class="caption caption-left">
             <p class="kicker"><span>03</span> On the bench</p>
             <h2>New screen. Sealed,<br>tested, calibrated.</h2>
@@ -82,7 +82,13 @@
           </figcaption>
         </figure>
 
-        <canvas id="phone3d" aria-hidden="true"></canvas>
+        <figure class="real-phone" id="realPhone" aria-hidden="true">
+          <img class="rp-img rp-1 is-on" src="https://images.unsplash.com/photo-1583413230299-35e9c5255507?auto=format&fit=crop&w=900&q=80" alt="">
+          <img class="rp-img rp-2" src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=80" alt="">
+          <img class="rp-img rp-3" src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=900&q=80" alt="">
+          <img class="rp-img rp-4" src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=80" alt="">
+          <figcaption class="rp-tag" id="rpTag">Cracked screen</figcaption>
+        </figure>
 
         <div class="rail" aria-hidden="true">
           <span class="rail-step is-active" data-step="1">01</span>
@@ -173,14 +179,14 @@
         <li>Nothing</li>
       </ul>
       <figure class="brands-photo reveal">
-        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1100&q=80" alt="Several phones laid out on a work surface">
+        <img src="https://images.unsplash.com/photo-1621330396173-e41b1cafd17f?auto=format&fit=crop&w=1100&q=80" alt="Two real Xiaomi phones showing their camera modules">
       </figure>
     </section>
 
     <!-- ============ WARRANTY ============ -->
     <section class="warranty" aria-label="Warranty">
       <figure class="warranty-photo reveal">
-        <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=1200&q=80" alt="Close-up of a processor seated on a circuit board">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Macro photograph of circuit board components under repair">
         <figcaption>Board-level work, done in-house — not posted away.</figcaption>
       </figure>
       <div class="warranty-copy reveal">
@@ -228,8 +234,8 @@
         </li>
       </ol>
       <figure class="how-photo reveal">
-        <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1100&q=80" alt="A phone charger and cable on a clean surface">
-        <figcaption>Bring your own cable — we test charging with the one you actually use.</figcaption>
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1100&q=80" alt="A real iPhone with a bright, clear screen on a desk">
+        <figcaption>Screen, touch, cameras, charging — tested together before you pay.</figcaption>
       </figure>
     </section>
 
@@ -271,7 +277,6 @@
     </style>
   </noscript>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>

@@ -166,21 +166,39 @@ h1, h2, h3 {
   background: radial-gradient(circle, rgba(255, 140, 40, 0.5) 0%, rgba(255, 92, 0, 0.18) 45%, rgba(255, 92, 0, 0) 70%);
   pointer-events: none;
 }
-/* 3D phone floats above the photographs, below the words */
-#phone3d {
+/* Real phone photography card floats above the scene photos */
+.real-phone {
   position: absolute;
-  inset: 0;
   z-index: 1;
-  width: 100%;
-  height: 100%;
+  right: clamp(3.5rem, 9vw, 9rem);
+  top: 50%;
+  width: min(340px, 34vw);
+  aspect-ratio: 3 / 4.1;
+  transform: translateY(-52%) rotate(2.5deg);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.14);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s ease;
+  will-change: transform;
 }
-html.webgl-on #phone3d { opacity: 1; }
-html.webgl-on .scene::after { background: rgba(12, 10, 7, 0.58); }
-html.webgl-on .scene-4::after { background: rgba(12, 10, 7, 0.44); }
-html.no-motion #phone3d { display: none; }
+.real-phone .rp-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity 0.55s ease;
+}
+.real-phone .rp-img.is-on { opacity: 1; }
+.rp-tag {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #fff;
+  background: rgba(15,12,8,0.66); padding: 0.45rem 0.8rem;
+  border-radius: 999px; backdrop-filter: blur(4px);
+}
+.scene::after { background: rgba(12, 10, 7, 0.55); }
+.scene-4::after { background: rgba(12, 10, 7, 0.4); }
+html.no-motion .real-phone { display: none; }
+@media (max-width: 860px) {
+  .real-phone { right: 1rem; top: 15vh; width: min(190px, 44vw); transform: rotate(2.5deg); }
+}
 
 .caption {
   position: absolute;

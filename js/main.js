@@ -14,8 +14,27 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- 0. The 3D phone (Three.js / WebGL) ---------- */
-  var phone3d = initPhone3D();
+  /* ---------- 0. Real phone photo card ---------- */
+  var rpImgs = gsap.utils.toArray(".rp-img");
+  var rpTag = document.getElementById("rpTag");
+  var rpLabels = ["Cracked screen", "Diagnosis", "On the bench", "Fixed — 45 min"];
+  var rpCurrent = 0;
+  function setRealPhone(index) {
+    if (index === rpCurrent || !rpImgs.length) return;
+    rpCurrent = index;
+    rpImgs.forEach(function (img, i) { img.classList.toggle("is-on", i === index); });
+    if (rpTag) rpTag.textContent = rpLabels[index];
+  }
+  /* gentle mouse parallax on the photo card (desktop) */
+  var realPhone = document.getElementById("realPhone");
+  if (realPhone && window.matchMedia("(min-width: 861px)").matches) {
+    window.addEventListener("pointermove", function (e) {
+      var nx = (e.clientX / window.innerWidth) * 2 - 1;
+      var ny = (e.clientY / window.innerHeight) * 2 - 1;
+      gsap.to(realPhone, { x: nx * 14, rotationY: nx * 5, rotationX: -ny * 4,
+        transformPerspective: 900, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+    }, { passive: true });
+  }
 
   /* ---------- 1. The repair story ---------- */
   var scenes = gsap.utils.toArray(".scene");
@@ -47,7 +66,7 @@
           fill.style.transform = "scaleY(" + seg + ")";
         });
         setActiveScene(Math.min(3, Math.floor(p * 3.999)));
-        if (phone3d) phone3d.setProgress(p);
+        setRealPhone(Math.min(3, Math.floor(p * 3.999)));
         if (hint) hint.style.opacity = p > 0.04 ? "0" : "1";
       }
     }
@@ -151,330 +170,4 @@
   /* Keep pin measurements honest once the photographs arrive. */
   window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 
-  /* ================================================================
-     3D phone, built from rounded-box primitives.
-     Scroll progress drives it: cracked and tilted at the drop,
-     exploded into screen / battery / board layers for diagnosis
-     and the bench, then reassembled with the screen glowing.
-     Returns null (photographs carry the story) if WebGL is absent.
-     ================================================================ */
-  function initPhone3D() {
-    var canvas = document.getElementById("phone3d");
-    if (!canvas || typeof THREE === "undefined") return null;
-
-    var renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-      if (!renderer.getContext()) return null;
-    } catch (err) {
-      return null; /* graceful fallback: the photo story stands alone */
-    }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-
-    var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
-    camera.position.set(0, 0, 10.5);
-
-    scene.add(new THREE.AmbientLight(0xfff2e0, 0.55));
-    var key = new THREE.DirectionalLight(0xffffff, 1.15);
-    key.position.set(4, 6, 7);
-    scene.add(key);
-    var rim = new THREE.DirectionalLight(0xff8c3a, 0.65);
-    rim.position.set(-6, -2, -4);
-    scene.add(rim);
-    var screenGlow = new THREE.PointLight(0xff7a1e, 0, 14);
-    screenGlow.position.set(0, 0, 3.2);
-    scene.add(screenGlow);
-
-    /* ---- helpers ---- */
-    function roundedRectShape(w, h, r) {
-      var s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-      s.moveTo(x + r, y);
-      s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + r);
-      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-      return s;
-    }
-    function roundedBox(w, h, d, r, material) {
-      var geo = new THREE.ExtrudeGeometry(roundedRectShape(w, h, r), {
-        depth: Math.max(0.01, d - 0.04), bevelEnabled: true,
-        bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2, curveSegments: 10
-      });
-      geo.translate(0, 0, -d / 2);
-      return new THREE.Mesh(geo, material);
-    }
-    function std(color, roughness, metalness) {
-      return new THREE.MeshStandardMaterial({
-        color: color, roughness: roughness, metalness: metalness
-      });
-    }
-    function canvasTexture(w, h, draw) {
-      var c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      draw(c.getContext("2d"), w, h);
-      var tex = new THREE.CanvasTexture(c);
-      tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = 4;
-      return tex;
-    }
-
-    /* Screen faces: cracked glass first, warm lock screen after repair. */
-    var crackedTex = canvasTexture(512, 1060, function (g, w, h) {
-      g.fillStyle = "#14110d"; g.fillRect(0, 0, w, h);
-      g.fillStyle = "rgba(255,140,60,0.10)";
-      g.beginPath(); g.arc(w * 0.72, h * 0.3, 260, 0, 7); g.fill();
-      var ix = w * 0.68, iy = h * 0.34; /* impact point */
-      g.strokeStyle = "rgba(255,255,255,0.85)";
-      for (var i = 0; i < 26; i++) {
-        var a = (i / 26) * Math.PI * 2 + (i % 5) * 0.13;
-        var len = 130 + ((i * 67) % 330);
-        g.lineWidth = i % 4 === 0 ? 2.4 : 1.1;
-        g.beginPath(); g.moveTo(ix, iy);
-        var mx = ix + Math.cos(a) * len * 0.55 + ((i * 31) % 40) - 20;
-        var my = iy + Math.sin(a) * len * 0.55 + ((i * 47) % 40) - 20;
-        g.lineTo(mx, my);
-        g.lineTo(ix + Math.cos(a) * len, iy + Math.sin(a) * len);
-        g.stroke();
-      }
-      [46, 92, 150, 220].forEach(function (r) {
-        g.lineWidth = 1.2;
-        g.strokeStyle = "rgba(255,255,255,0.5)";
-        g.beginPath(); g.arc(ix, iy, r, 0.4, 5.4); g.stroke();
-      });
-      g.fillStyle = "rgba(255,255,255,0.9)";
-      g.beginPath(); g.arc(ix, iy, 7, 0, 7); g.fill();
-    });
-    var glowTex = canvasTexture(512, 1060, function (g, w, h) {
-      var grad = g.createRadialGradient(w * 0.5, h * 0.34, 60, w * 0.5, h * 0.5, 760);
-      grad.addColorStop(0, "#ffd9a8");
-      grad.addColorStop(0.45, "#ff8a2a");
-      grad.addColorStop(1, "#b63d00");
-      g.fillStyle = grad; g.fillRect(0, 0, w, h);
-      g.fillStyle = "rgba(255,246,230,0.95)";
-      g.textAlign = "center";
-      g.font = "600 44px Archivo, sans-serif";
-      g.fillText("Tuesday, Budapest", w / 2, 215);
-      g.font = "700 150px 'Space Grotesk', sans-serif";
-      g.fillText("9:41", w / 2, 360);
-      g.font = "500 34px Archivo, sans-serif";
-      g.fillText("Fixed at JavítPont", w / 2, h - 150);
-      g.fillRect(w / 2 - 90, h - 62, 180, 9);
-    });
-
-    /* ---- build the phone in layers ---- */
-    var phone = new THREE.Group();
-    scene.add(phone);
-    var W = 2.25, H = 4.65;
-
-    /* back glass + camera lenses */
-    var backLayer = new THREE.Group();
-    backLayer.add(roundedBox(W, H, 0.14, 0.34, std(0x2a2118, 0.32, 0.55)));
-    var lensPlate = roundedBox(0.92, 0.92, 0.1, 0.24, std(0x3a2d1e, 0.4, 0.6));
-    lensPlate.position.set(-0.52, 1.66, -0.1);
-    backLayer.add(lensPlate);
-    [[-0.74, 1.88], [-0.3, 1.88], [-0.52, 1.44]].forEach(function (pos) {
-      var ring = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.17, 0.17, 0.09, 28), std(0x171310, 0.3, 0.8));
-      ring.rotation.x = Math.PI / 2;
-      ring.position.set(pos[0], pos[1], -0.17);
-      var glass = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.11, 0.11, 0.1, 28), std(0x0d1a24, 0.08, 0.9));
-      glass.rotation.x = Math.PI / 2;
-      glass.position.set(pos[0], pos[1], -0.18);
-      backLayer.add(ring); backLayer.add(glass);
-    });
-
-    /* logic board with chips */
-    var boardLayer = new THREE.Group();
-    boardLayer.add(roundedBox(W - 0.34, H - 1.15, 0.09, 0.16, std(0x1e4634, 0.55, 0.25)));
-    [[-0.42, 1.25, 0.62, 0.62], [0.4, 1.05, 0.44, 0.8], [-0.35, 0.25, 0.8, 0.4],
-     [0.42, -0.35, 0.5, 0.5], [-0.4, -1.15, 0.66, 0.66], [0.38, -1.35, 0.4, 0.4]
-    ].forEach(function (chip, i) {
-      var m = roundedBox(chip[2], chip[3], 0.09, 0.04,
-        std(i === 0 ? 0xc8c2b4 : 0x1b1b1b, 0.35, 0.65));
-      m.position.set(chip[0], chip[1], 0.07);
-      boardLayer.add(m);
-    });
-
-    /* battery */
-    var batteryLayer = new THREE.Group();
-    batteryLayer.add(roundedBox(W - 0.42, H - 1.7, 0.16, 0.14, std(0x24211d, 0.6, 0.3)));
-    var battLabel = new THREE.Mesh(
-      new THREE.PlaneGeometry(W - 0.72, 1.5),
-      new THREE.MeshBasicMaterial({
-        map: canvasTexture(384, 320, function (g, w, h) {
-          g.fillStyle = "#ff5c00"; g.fillRect(0, 0, w, h);
-          g.fillStyle = "#ffffff"; g.textAlign = "center";
-          g.font = "700 52px 'Space Grotesk', sans-serif";
-          g.fillText("JAVÍTPONT", w / 2, 120);
-          g.font = "500 36px Archivo, sans-serif";
-          g.fillText("new cell · 100%", w / 2, 190);
-          g.fillText("12-month warranty", w / 2, 245);
-        })
-      }));
-    battLabel.position.z = 0.09;
-    batteryLayer.add(battLabel);
-
-    /* midframe with side buttons and charging port */
-    var frameLayer = new THREE.Group();
-    frameLayer.add(roundedBox(W, H, 0.2, 0.34, std(0x4a3b28, 0.34, 0.85)));
-    [[1.15, 0.95, 0.5], [1.15, 0.32, 0.34], [-1.15, 0.8, 0.42]].forEach(function (b) {
-      var btn = roundedBox(0.07, b[2], 0.14, 0.03, std(0x33291c, 0.35, 0.85));
-      btn.position.set(b[0], b[1], 0);
-      frameLayer.add(btn);
-    });
-    var port = roundedBox(0.52, 0.09, 0.16, 0.04, std(0x0e0c0a, 0.6, 0.4));
-    port.position.set(0, -H / 2 - 0.01, 0);
-    frameLayer.add(port);
-
-    /* screen assembly: bezel + cracked face + glowing face */
-    var screenLayer = new THREE.Group();
-    screenLayer.add(roundedBox(W, H, 0.12, 0.34, std(0x100e0c, 0.28, 0.6)));
-    var faceGeo = new THREE.ShapeGeometry(roundedRectShape(W - 0.17, H - 0.17, 0.27), 10);
-    var crackedFace = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({
-      map: crackedTex, transparent: true
-    }));
-    crackedFace.position.z = 0.075;
-    var glowFace = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({
-      map: glowTex, transparent: true, opacity: 0
-    }));
-    glowFace.position.z = 0.082;
-    screenLayer.add(crackedFace);
-    screenLayer.add(glowFace);
-
-    /* layer order front→back, with exploded z offsets */
-    var layers = [
-      { group: screenLayer, home: 0.16, exploded: 1.25, label: "New screen" },
-      { group: frameLayer, home: 0.02, exploded: 0.45, label: null },
-      { group: batteryLayer, home: -0.1, exploded: -0.35, label: "Battery" },
-      { group: boardLayer, home: -0.2, exploded: -1.1, label: "Board" },
-      { group: backLayer, home: -0.3, exploded: -1.85, label: "Back glass" }
-    ];
-    layers.forEach(function (layer) {
-      layer.group.position.z = layer.home;
-      phone.add(layer.group);
-      if (layer.label) {
-        var sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: canvasTexture(512, 128, function (g, w, h) {
-            g.fillStyle = "rgba(15,12,8,0.72)";
-            g.beginPath();
-            if (g.roundRect) g.roundRect(56, 22, w - 112, 84, 42);
-            else g.rect(56, 22, w - 112, 84);
-            g.fill();
-            g.strokeStyle = "rgba(255,255,255,0.55)"; g.lineWidth = 3; g.stroke();
-            g.fillStyle = "#ffffff"; g.textAlign = "center";
-            g.font = "500 46px 'IBM Plex Mono', monospace";
-            g.fillText(layer.label.toUpperCase(), w / 2, 82);
-          }),
-          transparent: true, opacity: 0, depthTest: false
-        }));
-        sprite.scale.set(1.9, 0.475, 1);
-        sprite.position.set(1.95, layer.group === boardLayer ? -0.6 : 0.7, 0);
-        layer.group.add(sprite);
-        layer.sprite = sprite;
-      }
-    });
-
-    /* ---- scroll choreography ---- */
-    function keys(p, stops) {
-      for (var i = 1; i < stops.length; i++) {
-        if (p <= stops[i][0]) {
-          var a = stops[i - 1], b = stops[i];
-          var t = (p - a[0]) / (b[0] - a[0]);
-          t = t * t * (3 - 2 * t);
-          return a[1] + (b[1] - a[1]) * t;
-        }
-      }
-      return stops[stops.length - 1][1];
-    }
-
-    var targetProgress = 0, progress = 0;
-    var mouseX = 0, mouseY = 0, parX = 0, parY = 0;
-    var running = false, rafId = null, clock = new THREE.Clock();
-
-    function resize() {
-      var w = canvas.clientWidth || window.innerWidth;
-      var h = canvas.clientHeight || window.innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    window.addEventListener("pointermove", function (e) {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
-    }, { passive: true });
-
-    function frame() {
-      if (!running) return;
-      rafId = requestAnimationFrame(frame);
-      var t = clock.getElapsedTime();
-      progress += (targetProgress - progress) * 0.075;
-      parX += (mouseX - parX) * 0.045;
-      parY += (mouseY - parY) * 0.045;
-      var p = progress;
-
-      var narrow = camera.aspect < 0.85;
-      var explode = keys(p, [[0, 0], [0.3, 0], [0.52, 1], [0.68, 1], [0.88, 0], [1, 0]]);
-      layers.forEach(function (layer) {
-        layer.group.position.z =
-          layer.home + (layer.exploded - layer.home) * explode;
-        if (layer.sprite) layer.sprite.material.opacity = explode * 0.95;
-      });
-
-      /* cracked face gives way to the glowing one on the bench */
-      var healed = keys(p, [[0, 0], [0.6, 0], [0.82, 1], [1, 1]]);
-      crackedFace.material.opacity = 1 - healed;
-      glowFace.material.opacity = healed;
-      screenGlow.intensity = healed * 1.5;
-
-      /* travel: right for the drop, left for diagnosis (words sit
-         right there), right again for the bench and the hand-back */
-      var x = narrow ? 0 : keys(p, [[0, 2.05], [0.3, 2.05], [0.45, -2.05], [0.62, -2.05], [0.78, 2.0], [1, 2.0]]);
-      phone.position.x = x;
-      phone.position.y = (narrow ? 1.28 : 0) + Math.sin(t * 1.25) * 0.07;
-      var s = narrow ? 0.66 : Math.min(1, camera.aspect / 1.45);
-      phone.scale.setScalar(s);
-
-      phone.rotation.y = keys(p, [[0, -0.38], [0.3, 0.55], [0.52, 2.45], [0.68, 3.6], [0.88, 5.9], [1, 6.03]])
-        + parX * 0.22;
-      phone.rotation.x = keys(p, [[0, 0.1], [0.5, -0.16], [1, 0.04]]) + parY * 0.13;
-      phone.rotation.z = keys(p, [[0, -0.07], [0.5, 0.05], [1, -0.02]]);
-
-      renderer.render(scene, camera);
-    }
-
-    /* Pause off-screen: only render while the story is in view. */
-    function setRunning(on) {
-      if (on && !running) {
-        running = true;
-        clock.start();
-        frame();
-      } else if (!on && running) {
-        running = false;
-        if (rafId) cancelAnimationFrame(rafId);
-      }
-    }
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        setRunning(entries[0].isIntersecting && !document.hidden);
-      }, { threshold: 0.02 }).observe(canvas);
-    } else {
-      setRunning(true);
-    }
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) setRunning(false);
-    });
-
-    document.documentElement.classList.add("webgl-on");
-    return {
-      setProgress: function (p) { targetProgress = p; }
-    };
-  }
 })();
