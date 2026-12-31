@@ -84,6 +84,11 @@
       story.from(chips, { y: 18, opacity: 0, stagger: 0.07, duration: 0.4, ease: "power3.out" }, 0.3);
     } else {
       var at = i; /* one timeline unit per scene */
+      var prev = scenes[i - 1];
+      var prevCaption = prev.querySelector(".caption");
+      story.to(prevCaption, { y: -34, opacity: 0, duration: 0.24, ease: "power2.in" }, at);
+      story.to(prev, { opacity: 0, duration: 0.38 }, at + 0.04);
+      story.set(prev, { visibility: "hidden" }, at + 0.44);
       story.set(scene, { visibility: "visible" }, at - 0.001);
       story.fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 0.42 }, at);
       story.fromTo(img,
@@ -91,14 +96,10 @@
         { scale: 1.02, xPercent: 0, duration: 1, ease: "none" }, at);
       story.fromTo(caption,
         { y: 54, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, at + 0.14);
+        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at + 0.36);
       story.fromTo(chips,
         { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.07, duration: 0.35, ease: "power3.out" }, at + 0.34);
-      if (i < scenes.length - 1) {
-        story.to(scene, { opacity: 0, duration: 0.42 }, at + 1);
-        story.set(scene, { visibility: "hidden" }, at + 1.42);
-      }
+        { y: 0, opacity: 1, stagger: 0.07, duration: 0.35, ease: "power3.out" }, at + 0.56);
     }
   });
 
