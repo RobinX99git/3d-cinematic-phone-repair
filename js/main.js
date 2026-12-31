@@ -95,7 +95,7 @@
       gsap.set(scene, { autoAlpha: 0 });
       gsap.set(caption, { y: 54, autoAlpha: 0 });
       gsap.set(chips, { y: 18, autoAlpha: 0 });
-      story.to(prevCaption, { y: -34, autoAlpha: 0, duration: 0.22, ease: "power2.in" }, at);
+      story.to(prevCaption, { y: -34, autoAlpha: 0, duration: 0.18, ease: "power2.in" }, at);
       story.to(prev, { autoAlpha: 0, duration: 0.3 }, at + 0.02);
       story.set(prev, { visibility: "hidden" }, at + 0.34);
       story.set(scene, { visibility: "visible" }, at + 0.02);
@@ -104,9 +104,9 @@
         { scale: 1.14, xPercent: i % 2 ? -1.6 : 1.6 },
         { scale: 1.02, xPercent: 0, duration: 1, ease: "none", immediateRender: false }, at);
       story.to(caption,
-        { y: 0, autoAlpha: 1, duration: 0.34, ease: "power3.out" }, at + 0.4);
+        { y: 0, autoAlpha: 1, duration: 0.3, ease: "power3.out" }, at + 0.2);
       story.to(chips,
-        { y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.28, ease: "power3.out" }, at + 0.54);
+        { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.24, ease: "power3.out" }, at + 0.36);
     }
   });
 

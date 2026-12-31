@@ -206,19 +206,19 @@ html.no-motion .real-phone { display: none; }
 .caption {
   position: absolute;
   z-index: 2;
-  bottom: clamp(5.5rem, 12vh, 8rem);
+  bottom: clamp(3.6rem, 8vh, 5.5rem);
   width: min(600px, 54vw);
   color: #fff;
 }
 .caption-left { left: clamp(1.1rem, 6vw, 5.5rem); }
 .caption-right { left: clamp(1.1rem, 6vw, 5.5rem); text-align: left; }
 .caption h1, .caption h2 {
-  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  font-size: clamp(2.15rem, 3.9vw, 3.7rem);
   text-transform: uppercase;
   text-shadow: 0 2px 30px rgba(0,0,0,0.45);
 }
 .caption-sub {
-  margin-top: 1.1rem;
+  margin-top: 0.8rem;
   font-size: clamp(1rem, 1.6vw, 1.18rem);
   max-width: 30rem;
   color: rgba(255,255,255,0.92);
@@ -228,7 +228,7 @@ html.no-motion .real-phone { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-  margin-top: 1.5rem;
+  margin-top: 1.05rem;
 }
 .chips li {
   font-family: var(--mono);
@@ -241,7 +241,7 @@ html.no-motion .real-phone { display: none; }
   background: rgba(15, 12, 8, 0.45);
   backdrop-filter: blur(4px);
 }
-.caption-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.7rem; }
+.caption-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.15rem; }
 
 .rail {
   position: absolute;
