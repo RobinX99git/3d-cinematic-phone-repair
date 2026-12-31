@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavítPont — Phone Repair at Blaha Lujza tér, Budapest</title>
+  <meta name="description" content="Cracked screen, tired battery, dead charging port. JavítPont repairs phones at Blaha Lujza tér in Budapest — most screens done in 45 minutes, with a 12-month warranty.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="#top">JAVÍT<span>PONT</span><i>.</i></a>
+    <p class="nav-place">Blaha Lujza tér · Budapest</p>
+    <div class="nav-actions">
+      <a class="nav-link" href="#repairs">Repairs &amp; prices</a>
+      <a class="btn btn-small" href="tel:+36305550142">Call the shop</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ SCROLL STORY: one repair, start to finish ============ -->
+    <section class="story" id="story" aria-label="How a repair goes, scene by scene">
+      <div class="stage" id="stage">
+
+        <figure class="scene scene-1">
+          <img src="https://images.unsplash.com/photo-1583413230299-35e9c5255507?auto=format&fit=crop&w=1600&q=80" alt="A hand holding a phone with a cracked screen over the pavement">
+          <figcaption class="caption caption-left">
+            <p class="kicker"><span>01</span> The drop</p>
+            <h1>It slipped.<br>The screen didn&rsquo;t survive.</h1>
+            <p class="caption-sub">One second on the tram steps at Blaha, and your whole day is behind broken glass.</p>
+            <ul class="chips">
+              <li>Cracked display</li>
+              <li>Touch still alive</li>
+              <li>Photos still in there</li>
+            </ul>
+          </figcaption>
+        </figure>
+
+        <figure class="scene scene-2">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80" alt="Macro photograph of a phone circuit board">
+          <figcaption class="caption caption-right">
+            <p class="kicker"><span>02</span> Diagnosis</p>
+            <h2>We open it up<br>and look properly.</h2>
+            <p class="caption-sub">Screen, battery health, connectors, water marks. You hear the full picture — and the exact price — before a single screw turns.</p>
+            <ul class="chips">
+              <li>Free check · 10 minutes</li>
+              <li>Fixed price up front</li>
+              <li>No fix, no fee</li>
+            </ul>
+          </figcaption>
+        </figure>
+
+        <figure class="scene scene-3">
+          <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1600&q=80" alt="A workshop wall of well-used repair tools">
+          <figcaption class="caption caption-left">
+            <p class="kicker"><span>03</span> On the bench</p>
+            <h2>New screen. Sealed,<br>tested, calibrated.</h2>
+            <p class="caption-sub">The old glass comes off, the new display goes on, and we run touch, brightness, Face&nbsp;ID and cameras before it leaves the mat.</p>
+            <ul class="chips">
+              <li>45 minutes, start to finish</li>
+              <li>Watch from the counter</li>
+            </ul>
+          </figcaption>
+        </figure>
+
+        <figure class="scene scene-4">
+          <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1600&q=80" alt="A hand holding the repaired phone, screen bright and clear">
+          <div class="glow" aria-hidden="true"></div>
+          <figcaption class="caption caption-left">
+            <p class="kicker"><span>04</span> Back in your hand</p>
+            <h2>Same phone.<br>New face.</h2>
+            <p class="caption-sub">Your photos, your messages, your tram pass — exactly where you left them. Just without the spiderweb.</p>
+            <div class="caption-cta">
+              <a class="btn" href="tel:+36305550142">Call +36 30 555 0142</a>
+              <a class="btn btn-ghost" href="https://wa.me/36305550142?text=Hi%20Jav%C3%ADtPont%2C%20my%20screen%20cracked.%20Can%20you%20fix%20it%20today%3F" target="_blank" rel="noopener">WhatsApp us a photo</a>
+            </div>
+          </figcaption>
+        </figure>
+
+        <canvas id="phone3d" aria-hidden="true"></canvas>
+
+        <div class="rail" aria-hidden="true">
+          <span class="rail-step is-active" data-step="1">01</span>
+          <span class="rail-line"><i id="railFill"></i></span>
+          <span class="rail-step" data-step="2">02</span>
+          <span class="rail-line"><i></i></span>
+          <span class="rail-step" data-step="3">03</span>
+          <span class="rail-line"><i></i></span>
+          <span class="rail-step" data-step="4">04</span>
+        </div>
+
+        <p class="scroll-hint" id="scrollHint">Scroll — one repair, start to finish</p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES SLIDE PAST ============ -->
+    <section class="repairs" id="repairs" aria-label="Repairs and prices">
+      <div class="repairs-pin" id="repairsPin">
+        <p class="giant" id="giant" aria-hidden="true">JAVÍTÁS&nbsp;JAVÍTÁS</p>
+        <div class="strip" id="strip">
+          <div class="strip-lead">
+            <p class="kicker kicker-light"><span>—</span> Repairs &amp; prices</p>
+            <h2>Broken in the morning.<br><em>Fixed by lunch.</em></h2>
+            <p>Honest Ft prices, quoted before we start and held to after. If a repair stops making sense, we will tell you that too — and the check stays free.</p>
+            <p class="strip-note">Prices include the part, the work and the 12-month warranty.</p>
+          </div>
+
+          <article class="service service-wide">
+            <p class="service-time">45 min</p>
+            <h3>Screen<br>replacement</h3>
+            <p>Cracked glass, dead touch, lines across the display. Original-quality and premium panels, colour-matched and sealed against dust.</p>
+            <p class="service-price">from <strong>24 990 Ft</strong></p>
+          </article>
+
+          <article class="service">
+            <p class="service-time">30 min</p>
+            <h3>Battery<br>swap</h3>
+            <p>Dies at 40%? Shuts down in the cold on the 4/6 tram? A fresh cell brings back the full day — health readout shown before and after.</p>
+            <p class="service-price">from <strong>14 990 Ft</strong></p>
+          </article>
+
+          <article class="service service-tall">
+            <p class="service-time">Same day</p>
+            <h3>Charging<br>port</h3>
+            <p>Wiggling the cable to find the one angle that works is not a charging strategy. We clean, re-solder or replace the port and test it with your own cable.</p>
+            <p class="service-price">from <strong>16 990 Ft</strong></p>
+          </article>
+
+          <article class="service">
+            <p class="service-time">24–48 h</p>
+            <h3>Water<br>damage</h3>
+            <p>Dropped in the Danube, the bath or a bowl of gulyás. Bring it in switched off — ultrasonic cleaning and board-level repair give it its best chance.</p>
+            <p class="service-price">check <strong>4 990 Ft</strong><span>waived if we repair it</span></p>
+          </article>
+
+          <article class="service service-wide">
+            <p class="service-time">2–5 days</p>
+            <h3>Data<br>recovery</h3>
+            <p>Dead phone, living memories. We recover photos, contacts and messages from boards that will not even light up, and hand them back on a drive you keep.</p>
+            <p class="service-price">from <strong>19 990 Ft</strong></p>
+          </article>
+
+          <div class="strip-end">
+            <h3>Something else<br>broken?</h3>
+            <p>Cameras, speakers, buttons, back glass, software that will not wake up. Send a photo on WhatsApp and we will quote it before you travel.</p>
+            <a class="btn" href="https://wa.me/36305550142?text=Hi%20Jav%C3%ADtPont%2C%20here%20is%20what%20broke%3A" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BRANDS ============ -->
+    <section class="brands" aria-label="Brands we service">
+      <div class="brands-copy reveal">
+        <p class="kicker"><span>—</span> On our bench every week</p>
+        <h2>If it rings,<br>we probably fix it.</h2>
+        <p>iPhones with tired batteries, Samsungs with shattered corners, Xiaomis that took a swim in Lake Balaton. Bring the model number — or just bring the phone, we will read it off the back.</p>
+        <p class="brands-fine">JavítPont is an independent workshop. Brand names belong to their owners; we are not affiliated with or endorsed by them.</p>
+      </div>
+      <ul class="brand-list reveal">
+        <li>Apple</li>
+        <li>Samsung</li>
+        <li>Xiaomi</li>
+        <li>Google Pixel</li>
+        <li>Honor</li>
+        <li>Huawei</li>
+        <li>Motorola</li>
+        <li>Nothing</li>
+      </ul>
+      <figure class="brands-photo reveal">
+        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1100&q=80" alt="Several phones laid out on a work surface">
+      </figure>
+    </section>
+
+    <!-- ============ WARRANTY ============ -->
+    <section class="warranty" aria-label="Warranty">
+      <figure class="warranty-photo reveal">
+        <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=1200&q=80" alt="Close-up of a processor seated on a circuit board">
+        <figcaption>Board-level work, done in-house — not posted away.</figcaption>
+      </figure>
+      <div class="warranty-copy reveal">
+        <p class="kicker"><span>—</span> The promise</p>
+        <h2>12 months of<br>sleeping well.</h2>
+        <p>Every part we fit and every joint we solder is covered for a year. If our repair fails in normal use, we redo it free — no receipt archaeology, your phone number is the record.</p>
+        <ul class="warranty-list">
+          <li><strong>Parts &amp; labour</strong><span>both covered, in writing on the job sheet</span></li>
+          <li><strong>Tested together</strong><span>you run the phone at the counter before you pay</span></li>
+          <li><strong>Your data stays yours</strong><span>no passcode needed for most repairs, nothing copied, ever</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how" aria-label="How it works">
+      <div class="how-head reveal">
+        <p class="kicker"><span>—</span> How it works</p>
+        <h2>Walk in broken.<br>Walk out fixed.</h2>
+      </div>
+      <ol class="how-rows">
+        <li class="reveal">
+          <span class="how-num">1</span>
+          <h3>Come as you are</h3>
+          <p>No appointment for screens and batteries. Two minutes from the Blaha Lujza tér metro exit — follow the orange sign.</p>
+          <span class="how-meta">M2 · 4/6 tram</span>
+        </li>
+        <li class="reveal">
+          <span class="how-num">2</span>
+          <h3>Hear the price first</h3>
+          <p>Ten-minute free check, then a fixed quote. If the number does not work for you, you leave with your phone and our honest advice.</p>
+          <span class="how-meta">10 min · free</span>
+        </li>
+        <li class="reveal">
+          <span class="how-num">3</span>
+          <h3>Wait, or wander</h3>
+          <p>Most repairs take under an hour. Coffee next door, a lap of the körút, and it is done. Longer jobs get a text when ready.</p>
+          <span class="how-meta">30–45 min typical</span>
+        </li>
+        <li class="reveal">
+          <span class="how-num">4</span>
+          <h3>Test it together</h3>
+          <p>Touch, cameras, calls, charging — we check it side by side at the counter. Then the 12-month warranty starts ticking.</p>
+          <span class="how-meta">12-month warranty</span>
+        </li>
+      </ol>
+      <figure class="how-photo reveal">
+        <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1100&q=80" alt="A phone charger and cable on a clean surface">
+        <figcaption>Bring your own cable — we test charging with the one you actually use.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="visit" id="visit" aria-label="Visit the shop">
+      <div class="visit-main reveal">
+        <p class="kicker kicker-light"><span>—</span> Find us</p>
+        <h2>Blaha Lujza tér 3,<br>1085 Budapest</h2>
+        <p class="visit-route">Two minutes on foot from <strong>Blaha Lujza tér</strong> — M2 metro and the 4/6 tram both stop practically at the door. Look for the orange sign between the bakery and the bookshop.</p>
+        <div class="visit-cta">
+          <a class="btn btn-big" href="tel:+36305550142">Call +36 30 555 0142</a>
+          <a class="btn btn-big btn-ghost-light" href="https://wa.me/36305550142?text=Hi%20Jav%C3%ADtPont%2C%20can%20you%20fix%20my%20phone%20today%3F" target="_blank" rel="noopener">WhatsApp the shop</a>
+        </div>
+      </div>
+      <div class="visit-hours reveal">
+        <h3>Opening hours</h3>
+        <table>
+          <tr><th scope="row">Monday – Friday</th><td>9:00 – 19:00</td></tr>
+          <tr><th scope="row">Saturday</th><td>10:00 – 15:00</td></tr>
+          <tr><th scope="row">Sunday</th><td>Closed — phones rest too</td></tr>
+        </table>
+        <p class="visit-note">Cracked it on a Sunday? WhatsApp us the photo anyway. You will be first on the bench Monday morning.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="brand brand-footer">JAVÍT<span>PONT</span><i>.</i></p>
+    <p>Blaha Lujza tér 3, 1085 Budapest · <a href="tel:+36305550142">+36 30 555 0142</a></p>
+    <p class="footer-concept">Concept website created to show a design style. The brand, prices, address and phone number are fictional.</p>
+  </footer>
+
+  <noscript>
+    <style>
+      .scene { position: relative; opacity: 1 !important; visibility: visible !important; min-height: 70vh; }
+      .stage { height: auto; }
+      .rail, .scroll-hint { display: none; }
+    </style>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
